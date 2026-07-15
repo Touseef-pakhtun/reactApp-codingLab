@@ -1,0 +1,280 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+/* Reset */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Decorative background particles */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(102, 126, 234, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 90% 80%, rgba(240, 147, 251, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(118, 75, 162, 0.08) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Main container - displays class cards in a row/grid */
+.classes{
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 50px;
+    gap: 40px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Each individual class card - this uses the grid */
+.classes .class {
+    width: 45%;
+    min-width: 400px;
+    max-width: 600px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto;
+    grid-template-areas:
+        "classno classno"
+        "text image"
+        "text text";
+    gap: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.3),
+        0 0 0 1px rgba(255, 255, 255, 0.1);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    background: white;
+}
+
+.classes .class:hover {
+    transform: translateY(-15px) scale(1.02);
+    box-shadow: 
+        0 30px 80px rgba(102, 126, 234, 0.3),
+        0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* Heading - Row 1 */
+.classes .class .class-no {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    background-size: 200% 200%;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    font-size: 28px;
+    font-weight: 700;
+    font-family: 'Playfair Display', serif;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Shimmer effect */
+.classes .class .class-no::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+/* Text - Row 2, Column 1 */
+.classes .class .text {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 25px;
+    background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+    overflow-wrap: break-word;
+}
+
+.classes .class .text h3.course {
+    font-family: 'Playfair Display', serif;
+    color: #1a1a2e;
+    font-size: 22px;
+    margin-bottom: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.classes .class .text span {
+    display: block;
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+.classes .class .text span b {
+    color: white;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 3px 10px;
+    border-radius: 15px;
+    font-weight: 600;
+}
+
+/* Image - Row 2, Column 2 */
+.classes .class .image {
+    grid-column: 2;
+    grid-row: 2;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    
+}
+
+.classes .class .image img {
+    width: 100%;
+    max-width: 200px;
+    height: auto;
+    max-height: 250px;
+    display: block;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transition: all 0.4s ease;
+    border: 3px solid white;
+}
+
+.classes .class:hover .image img {
+    transform: scale(1.1) rotate(3deg);
+    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+}
+
+/* Text Continue - Row 3, Full Width */
+.classes .class .text-continue {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    padding: 25px;
+    background: linear-gradient(180deg, #f8f9fa 0%, #e9ecef 100%);
+    overflow-wrap: break-word;
+    border-top: 3px solid #667eea;
+    position: relative;
+}
+
+.classes .class .text-continue::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: 0;
+    width: 30%;
+    height: 3px;
+    background: linear-gradient(90deg, #f093fb, #667eea);
+}
+
+.classes .class .text-continue span {
+    display: block;
+    color: #555;
+    font-size: 14px;
+    margin-bottom: 12px;
+    line-height: 1.7;
+    padding: 10px 15px;
+    background: white;
+    border-radius: 10px;
+    margin-right: 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    border-left: 3px solid #667eea;
+}
+
+.classes .class .text-continue span:hover {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05));
+    transform: translateX(5px);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.15);
+}
+
+.classes .class .text-continue span b {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 900px) {
+    .classes .class {
+        width: 90%;
+        min-width: 300px;
+    }
+    
+    .classes .class .class-no {
+        font-size: 22px;
+        padding: 20px;
+    }
+    
+    .classes .class .text h3.course {
+        font-size: 18px;
+    }
+    
+    .classes .class .image img {
+        max-width: 150px;
+        max-height: 200px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .classes {
+        padding: 20px;
+        gap: 30px;
+    }
+    
+    .classes .class {
+        width: 100%;
+        min-width: 280px;
+    }
+    
+    .classes .class .class-no {
+        font-size: 18px;
+        padding: 15px;
+    }
+    
+    .classes .class .text,
+    .classes .class .text-continue {
+        padding: 15px;
+    }
+    
+    .classes .class .image {
+        padding: 15px;
+    }
+    
+    .classes .class .image img {
+        max-width: 120px;
+        max-height: 150px;
+    }
+}
