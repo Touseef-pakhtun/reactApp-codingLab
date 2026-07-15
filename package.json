@@ -1,7 +1,7 @@
 {
   "name": "my-lab",
   "homepage": "https://Touseef-pakhtun.github.io/reactApp-codingLab/",
-  "private": false,
+  "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
